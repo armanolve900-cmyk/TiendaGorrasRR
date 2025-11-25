@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "41710554202",
+    "project_id": "tiendagorras-99b74",
+    "storage_bucket": "tiendagorras-99b74.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:41710554202:android:4f19b089ddf5d4ec64dc63",
+        "android_client_info": {
+          "package_name": "mx.tecnm.cdhidalgo.tiendagorrasrr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeepGo-Fxt_1MgU0ZD7CYbl6PZX6LzcxM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
