@@ -84,7 +84,7 @@ class FragmentFavoritosC : Fragment() {
                     }
 
                     Handler().postDelayed({
-                       // productosArrayList.sortBy { it.nombre }
+                        productosArrayList.sortBy { it.nombre }
                         productoAdaptador =AdaptadorProductoC(mContext, productosArrayList)
                         binding.favoritosRV.adapter = productoAdaptador
                     }, 500)

@@ -2,6 +2,12 @@
 
     <string name="app_name">BarbasHats</string>
 
+    <string name="nosotros">NOSOTROS</string>
+    <string name="nosotros_vis">Ser la marca referente en gorras urbanas en la región, reconocida por diseño, calidad y compromiso social</string>
+    <string name="nosotros_msi">Ofrecer gorras cómodas y duraderas que expresen personalidad, cuidando procesos sostenibles y apoyando creadores locales.</string>
+
+    <string name="nosotros_desc">En Barbashats creamos gorras inspiradas en la cultura urbana y la comodidad diaria. Cada pieza es diseñada con atención al detalle y materiales de calidad para acompañarte en tus aventuras.</string>
+
     <string name="default_web_client_id">665697256937-ohs4sl66qpsrrmd3ipjdeqt5nvf92j41.apps.googleusercontent.com</string>
     <string name="mi_google_maps_api_key">AIzaSyBnTGpLRO5FVxYKs8CxLT14XQh1wFt8eEo</string>
 

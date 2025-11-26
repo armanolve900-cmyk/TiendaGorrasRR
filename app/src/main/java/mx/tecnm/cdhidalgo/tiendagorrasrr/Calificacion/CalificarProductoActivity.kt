@@ -16,6 +16,7 @@ import com.google.firebase.database.ValueEventListener
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Modelos.ModeloProducto
 import mx.tecnm.cdhidalgo.tiendagorrasrr.R
 import mx.tecnm.cdhidalgo.tiendagorrasrr.databinding.ActivityCalificarProductoBinding
+import kotlin.toString
 
 
 class CalificarProductoActivity : AppCompatActivity() {
@@ -59,12 +60,58 @@ class CalificarProductoActivity : AppCompatActivity() {
 
 
        }
+
+        binding.IbActCalif.setOnClickListener {
+            actualizarCalificacion(idProducto , idResenia)
+        }
+        binding.IbEliminarCalif.setOnClickListener {
+            eliminarCalificacion(idProducto , idResenia)
+        }
+
         cargarInfoProducto()
         cargarImgProducto()
         comprobarCalificacion(idProducto)
 
 
     }
+
+    private fun eliminarCalificacion(idProducto: String, idResenia: String) {
+        val ref = FirebaseDatabase.getInstance().getReference("Productos/$idProducto/Calificaciones/$idResenia")
+
+        ref.removeValue().addOnCompleteListener {task->
+            if (task.isSuccessful){
+                Toast.makeText(this , "Reseña eliminada correctamente",
+                    Toast.LENGTH_SHORT).show()
+                onBackPressedDispatcher.onBackPressed()
+                finish()
+            }else
+                Toast.makeText(this , "Error al eliminar la reseña",
+                    Toast.LENGTH_SHORT).show()
+        }
+    }
+    private fun actualizarCalificacion(idProducto: String, idResenia: String) {
+        val ref = FirebaseDatabase.getInstance().getReference("Productos/$idProducto/Calificaciones/$idResenia")
+
+        val datosActualizados = mapOf(
+            "calificacion" to binding.ratingBar.rating,
+            "resenia" to binding.etOpinion.text.toString().trim()
+        )
+
+        ref.updateChildren(datosActualizados).addOnCompleteListener { task->
+            if (task.isSuccessful){
+                Toast.makeText(this , "Reseña actualizada correctamente",
+                    Toast.LENGTH_SHORT).show()
+                onBackPressedDispatcher.onBackPressed()
+                finish()
+            }else{
+                Toast.makeText(this , "Error al actualizar la reseña",
+                    Toast.LENGTH_SHORT).show()
+            }
+
+        }
+
+    }
+     private var idResenia = ""
     private fun comprobarCalificacion(idProducto: String) {
         var resenia : String = ""
         var calificacion : Float = 0.0f
@@ -91,11 +138,11 @@ class CalificarProductoActivity : AppCompatActivity() {
 
                 if (calificado){
                     /*Si el cliente ha calificado*/
-                   /* binding.etOpinion.setText(resenia)
+                    binding.etOpinion.setText(resenia)
                     binding.ratingBar.rating = calificacion
                     binding.IbCalificar.visibility = View.GONE /*Se oculta el Ibboton de publicar*/
                     binding.IbActCalif.visibility = View.VISIBLE /*Se muestra el Ibboton para actualizar*/
-                    binding.IbEliminarCalif.visibility = View.VISIBLE /*Se muestra el Ibboton para eliminar*/*/
+                    binding.IbEliminarCalif.visibility = View.VISIBLE /*Se muestra el Ibboton para eliminar*/
                     Toast.makeText(this , "No has calificado este producto",
                         Toast.LENGTH_SHORT).show()
                 }else{

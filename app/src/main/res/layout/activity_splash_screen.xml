@@ -7,25 +7,27 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="center"
-    tools:context=".SplashScreenActivity">
+    tools:context=".SplashScreenActivity"
+   >
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center">
+        android:gravity="center"
+        >
 
-        <com.airbnb.lottie.LottieAnimationView
-           app:lottie_fileName="splash_tienda.json"
-            app:lottie_imageAssetsFolder="assets"
-            app:lottie_loop="true"
-            app:lottie_autoPlay="true"
+
+        <ImageView
+           android:src="@drawable/logopl"
             android:layout_width="300dp"
             android:layout_height="300dp"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="25sp"
+            android:backgroundTint="@color/black"
+            android:textStyle="bold"
             android:layout_marginTop="25dp"
             android:text="@string/app_name"/>
 

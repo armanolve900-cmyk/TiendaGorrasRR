@@ -16,8 +16,11 @@ import com.google.android.material.navigation.NavigationView
 import com.google.firebase.auth.FirebaseAuth
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Cliente.Bottom_Nav_Fragments_Cliente.FragmentMisOrdenesC
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Cliente.Bottom_Nav_Fragments_Cliente.FragmentTiendaC
+import mx.tecnm.cdhidalgo.tiendagorrasrr.Cliente.Nav_Fragments_Cliente.FragmentContacto
+import mx.tecnm.cdhidalgo.tiendagorrasrr.Cliente.Nav_Fragments_Cliente.FragmentEcoWeb
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Cliente.Nav_Fragments_Cliente.FragmentInicioC
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Cliente.Nav_Fragments_Cliente.FragmentMiPerfilC
+import mx.tecnm.cdhidalgo.tiendagorrasrr.Cliente.Nav_Fragments_Cliente.FragmentNosotros
 import mx.tecnm.cdhidalgo.tiendagorrasrr.R
 import mx.tecnm.cdhidalgo.tiendagorrasrr.SeleccionarTipoActivity
 import mx.tecnm.cdhidalgo.tiendagorrasrr.databinding.ActivityMainClienteBinding
@@ -112,6 +115,15 @@ class MainActivityCliente : AppCompatActivity() , NavigationView.OnNavigationIte
             }
             R.id.op_mi_perfil_c->{
                 replaceFragment(FragmentMiPerfilC())
+            }
+            R.id.op_nosotros->{
+                replaceFragment(FragmentNosotros())
+            }
+            R.id.op_contacto->{
+                replaceFragment(FragmentContacto())
+            }
+            R.id.op_ecoweb->{
+                replaceFragment(FragmentEcoWeb())
             }
             R.id.op_cerrar_sesion_c->{
                 cerrarSesion()

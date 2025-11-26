@@ -24,7 +24,6 @@ import mx.tecnm.cdhidalgo.tiendagorrasrr.Vendedor.Nav_Fragments_Vendedor.Fragmen
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Vendedor.Nav_Fragments_Vendedor.FragmentInicioV
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Vendedor.Nav_Fragments_Vendedor.FragmentMiTiendaV
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Vendedor.Nav_Fragments_Vendedor.FragmentProductosV
-import mx.tecnm.cdhidalgo.tiendagorrasrr.Vendedor.Nav_Fragments_Vendedor.FragmentResenasV
 import mx.tecnm.cdhidalgo.tiendagorrasrr.databinding.ActivityMainVendedorBinding
 
 class MainActivityVendedor : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
@@ -123,9 +122,7 @@ class MainActivityVendedor : AppCompatActivity(), NavigationView.OnNavigationIte
             R.id.op_productos_v->{
                 replaceFragment(FragmentProductosV())
             }
-            R.id.op_resenia_v->{
-                replaceFragment(FragmentResenasV())
-            }
+
 
             R.id.op_cerrar_sesion_v->{
                 cerrarSesion()

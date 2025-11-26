@@ -19,6 +19,18 @@
             android:id="@+id/op_mi_perfil_c"
             android:title="@string/op_mi_perfil_c"
             android:icon="@drawable/ico_mi_perfil"/>
+        <item
+            android:id="@+id/op_nosotros"
+            android:title="Nosotros"
+            android:icon="@drawable/logoemp"/>
+        <item
+         android:id="@+id/op_contacto"
+         android:title="Contacto"
+         android:icon="@drawable/celular"/>
+        <item
+         android:id="@+id/op_ecoweb"
+         android:title="EcoWeb"
+         android:icon="@drawable/eco_web"/>
 
     </group>
 

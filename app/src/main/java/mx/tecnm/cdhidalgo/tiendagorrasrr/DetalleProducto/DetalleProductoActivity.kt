@@ -15,11 +15,11 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Adaptadores.AdaptadorImgSlider
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Calificacion.CalificarProductoActivity
+import mx.tecnm.cdhidalgo.tiendagorrasrr.Calificacion.MostrarCalificacionesActivity
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Modelos.ModeloImgSlider
 import mx.tecnm.cdhidalgo.tiendagorrasrr.Modelos.ModeloProducto
 import mx.tecnm.cdhidalgo.tiendagorrasrr.R
 import mx.tecnm.cdhidalgo.tiendagorrasrr.databinding.ActivityDetalleProductoBinding
-import kotlin.or
 
 class DetalleProductoActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetalleProductoBinding
@@ -54,18 +54,64 @@ class DetalleProductoActivity : AppCompatActivity() {
 
 
         }
-
-
-
-
-
-
+        binding.tvPromCal.setOnClickListener {
+            val intent = Intent(this, MostrarCalificacionesActivity::class.java)
+            intent.putExtra("idProducto", idProducto)
+            startActivity(intent)
         }
+        calcularPromedioCal(idProducto)
+
+
+
+
+
+
+    }
+
+    private fun calcularPromedioCal(idProducto: String) {
+
+        val ref = FirebaseDatabase.getInstance().getReference("Productos/$idProducto/Calificaciones")
+        ref.addValueEventListener(object : ValueEventListener{
+            override fun onDataChange(snapshot: DataSnapshot) {
+                var sumaCalificaciones = 0
+                var totalCalificaciones = 0
+
+                for (calificacionSn in snapshot.children){
+
+                    val calificacion = calificacionSn.child("calificacion").getValue(Int::class.java)
+
+                    if (calificacion != null){
+                        sumaCalificaciones += calificacion
+                        totalCalificaciones++
+                    }
+
+                }
+
+                if (totalCalificaciones > 0){
+                    val promedio = sumaCalificaciones.toDouble() / totalCalificaciones //10 / 2 = 5
+
+                    binding.tvPromCal.text = promedio.toString().plus("/5")
+                    binding.tvTotalCal.text = ("(${totalCalificaciones})")
+                    binding.ratingBar.rating = promedio.toFloat()
+                }
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                TODO("Not yet implemented")
+            }
+        })
+
+
+
+
+
+
+    }
 
     private fun cargarInfoProducto() {
         val ref = FirebaseDatabase.getInstance().getReference("Productos")
         ref.child(idProducto)
-            .addValueEventListener(object : ValueEventListener{
+            .addValueEventListener(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
                     val modeloProducto = snapshot.getValue(ModeloProducto::class.java)
 
@@ -123,6 +169,4 @@ class DetalleProductoActivity : AppCompatActivity() {
                 }
             })
     }
-
-
 }

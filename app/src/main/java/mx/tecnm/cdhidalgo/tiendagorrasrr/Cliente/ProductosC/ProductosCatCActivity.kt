@@ -51,7 +51,7 @@ class ProductosCatCActivity : AppCompatActivity() {
                         val modeloProducto = ds.getValue(ModeloProducto::class.java)
                         productoArrayList.add(modeloProducto!!)
                     }
-                 //   productoArrayList.sortBy { it.nombre }
+                   productoArrayList.sortBy { it.nombre }
                     adaptadorProductos = AdaptadorProductoC(this@ProductosCatCActivity, productoArrayList)
                     binding.productosRV.adapter = adaptadorProductos
                 }

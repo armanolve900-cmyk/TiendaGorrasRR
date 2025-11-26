@@ -24,6 +24,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TiendaGorrasRR">
         <activity
+            android:name=".Carrusel"
+            android:exported="false" />
+        <activity
+            android:name=".Vendedor.ListaCliente.ListaClientesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Calificacion.MostrarCalificacionesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DetalleProducto.DetalleProductoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Vendedor.DetalleProductoActivity"
+            android:exported="false" />
+        <activity
             android:name=".Calificacion.CalificarProductoActivity"
             android:exported="false" />
         <activity
@@ -37,9 +52,6 @@
             android:exported="false" />
         <activity
             android:name=".Cliente.RecuperarPasswordActivity"
-            android:exported="false" />
-        <activity
-            android:name=".DetalleProducto.DetalleProductoActivity"
             android:exported="false" />
         <activity
             android:name=".Cliente.ProductosC.ProductosCatCActivity"

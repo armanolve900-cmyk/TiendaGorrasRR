@@ -30,6 +30,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
+        <!--Eliminar calif.-->
         <ImageButton
             android:id="@+id/Ib_eliminar_calif"
             android:layout_toStartOf="@id/Ib_act_calif"
